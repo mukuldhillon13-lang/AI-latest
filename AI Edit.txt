@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Personal AI Editor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body { font-family: Arial; text-align: center; background: #111; color: white; }
+button { padding: 10px; margin: 5px; cursor: pointer; }
+input { padding: 8px; }
+</style>
+</head>
+<body>
+
+<h1>🚀 Personal AI Photo & Video Editor</h1>
+
+<input type="file" id="file" />
+<br>
+<button onclick="uploadFile()">Upload</button>
+<button onclick="enhance()">AI Enhance</button>
+
+<br><br>
+<img id="preview" width="300" />
+
+<script>
+async function uploadFile() {
+  const file = document.getElementById("file").files[0];
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const res = await fetch("/upload", { method: "POST", body: formData });
+  const data = await res.json();
+  document.getElementById("preview").src = data.filePath;
+}
+
+async function enhance() {
+  const res = await fetch("/api/enhance", { method: "POST" });
+  const data = await res.json();
+  alert(data.message);
+}
+</script>
+
+</body>
+</html>
